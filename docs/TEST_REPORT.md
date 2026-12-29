@@ -1,5 +1,7 @@
 # Test report — 30 December 2026
 
+**Update:** the regression suite now has 26 passing tests and three live acceptance scenarios were exercised on the public deployment. See [LIVE_ACCEPTANCE.md](LIVE_ACCEPTANCE.md) for observed results. The historical no-model tests below remain preserved as a separate baseline.
+
 ## Observed results
 - Python compilation: passed.
 - JavaScript syntax (`node --check`): passed.
@@ -18,7 +20,7 @@ Actual JSON receipts for these three no-model runs are included in docs/evidence
 ## Offline model-boundary tests
 The suite injects a scripted test-only model interface to exercise completion, recovery, exact-hash approval, rejection, budget and session ownership. The interpreter, synthetic API and verifier operate normally during these tests. Passing these tests does **not** establish quality or performance of a real remote LLM.
 
-## Not verified
+## Historical baseline limitations (before live deployment)
 - Live model API requests: credentials were not provided. No such requests were claimed or fabricated.
 - PostgreSQL service integration: driver path provided; no database credentials or server available.
 - Visual browser rendering / full browser interactions: local Chromium launcher existed but its browser executable was missing. The frontend was served and JS syntax checked, but a visual screenshot review was not completed.

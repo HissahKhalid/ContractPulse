@@ -7,6 +7,13 @@ A verification-first autonomous compatibility layer for AI agent tools. Built as
 
 HTTP 200 and a schema-valid request can still change business meaning. In the synthetic booking quote fixture, a legacy value of 100 SAR must become 10,000 halalas. A flawed migration can return HTTP 200 with only 100 halalas. ContractPulse evaluates a restricted adapter against an independent verifier and blocks promotion until mandatory assertions and a human approval pass.
 
+## Live prototype
+
+- App: https://contractpulse-q2ob.onrender.com/
+- GitHub: https://github.com/HissahKhalid/ContractPulse
+- Live model: Groq, `openai/gpt-oss-120b` (server-side credentials).
+- On 30 Dec 2026, the deployed prototype completed standard repair and semantic recovery and correctly blocked unsafe migration. 26 regression tests passed. See [live acceptance](docs/LIVE_ACCEPTANCE.md).
+
 ## Run locally (Python 3.12)
 
 Extract the source directory, then use a terminal in **ContractPulse**:
@@ -82,15 +89,15 @@ See docs/TEST_REPORT.md for observed results and docs/evidence/ for actual no-cr
 4. Health check /api/health. Confirm model_configured is true. Test the three scenarios in an incognito browser and verify all real model calls and evidence before publishing a Devpost entry.
 5. Record actual screen footage. Provide the live link, public repo, 2–4 minute video, and setup summary. Never present a test double as a working AI demo.
 
-No web service or Devpost entry was published by the builder in this workspace. Free-tier and quota conditions can change. Use the host's current settings.
+The live web service and public repository are available above. The Devpost entry has not been submitted. Free-tier and quota conditions can change. Use the host's current settings.
 
 ## Known limitations
 
 - Supports the included flat primitive request contracts, not arbitrary OpenAPI documents.
 - Synthetic fixture metadata and finite regression checks; no guarantee for all inputs.
-- Live model execution requires a valid configured provider and was not exercised without credentials.
+- Live model execution requires a valid configured provider; the deployed Groq integration was exercised successfully in two scenarios.
 - A single worker and session-cookie ownership; no enterprise authentication or multi-instance locking.
-- The UI is same-origin HTML/CSS/JavaScript. Visual browser review is pending if Chromium is unavailable.
+- The UI is same-origin HTML/CSS/JavaScript; the published application was visually reviewed and exercised in a remote Chromium browser.
 - Publicly accessible model endpoints incur cost/rate-limit risk; global daily calls and per-session limits are basic prototype protections, not distributed abuse prevention.
 - No general-purpose external tool execution, no real payments, no production deployment of generated adapters.
 - Interrupted runs resume from committed data, keeping prior call and candidate budgets; interrupted promotion cannot be retried automatically.
