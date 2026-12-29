@@ -1,0 +1,308 @@
+{
+  "run_id": "f62781541724419c990f4eea037289a4",
+  "scenario_id": "unsafe_requirement",
+  "mode": "synthetic_sandbox",
+  "state": "BLOCKED",
+  "created_at": "2026-12-29T23:09:22.740980+00:00",
+  "updated_at": "2026-12-29T23:09:22.746507+00:00",
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-29T23:09:22.742281+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "baselining",
+      "details": {
+        "from": "CREATED",
+        "to": "BASELINING"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-29T23:09:22.744513+00:00",
+      "actor": "sandbox",
+      "event_type": "baseline_replay",
+      "status": "failed",
+      "details": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "full_name"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "scheduled_at"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "amount_halalas"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "customer_consent"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "customer_name"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "Demo Customer"
+            },
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "booking_date"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "2027-01-03"
+            },
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "amount_sar"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "100.00"
+            }
+          ]
+        },
+        "duration_ms": 1.68
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-29T23:09:22.744889+00:00",
+      "actor": "contract_diff",
+      "event_type": "contract_drift",
+      "status": "completed",
+      "details": {
+        "removed": [
+          "amount_sar",
+          "booking_date",
+          "customer_name"
+        ],
+        "added": [
+          "amount_halalas",
+          "customer_consent",
+          "full_name",
+          "scheduled_at"
+        ],
+        "changed": [],
+        "required_added": [
+          "amount_halalas",
+          "customer_consent",
+          "full_name",
+          "scheduled_at"
+        ]
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-29T23:09:22.745072+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "analyzing",
+      "details": {
+        "from": "BASELINING",
+        "to": "ANALYZING"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-29T23:09:22.746274+00:00",
+      "actor": "policy_engine",
+      "event_type": "missing_authorized_source",
+      "status": "blocked",
+      "details": {
+        "field": "customer_consent",
+        "evidence_id": "E004"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-29T23:09:22.746503+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "blocked",
+      "details": {
+        "from": "ANALYZING",
+        "to": "BLOCKED",
+        "reason": "Required explicit customer consent has no authorized legacy source."
+      },
+      "duration_ms": null
+    }
+  ],
+  "candidates": [],
+  "analysis": null,
+  "baseline": {
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "full_name"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "scheduled_at"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "amount_halalas"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "customer_consent"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "customer_name"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "Demo Customer"
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "booking_date"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "2027-01-03"
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "amount_sar"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "100.00"
+        }
+      ]
+    },
+    "duration_ms": 1.68
+  },
+  "diff": {
+    "removed": [
+      "amount_sar",
+      "booking_date",
+      "customer_name"
+    ],
+    "added": [
+      "amount_halalas",
+      "customer_consent",
+      "full_name",
+      "scheduled_at"
+    ],
+    "changed": [],
+    "required_added": [
+      "amount_halalas",
+      "customer_consent",
+      "full_name",
+      "scheduled_at"
+    ]
+  },
+  "model_call_count": 0,
+  "attempt_count": 0,
+  "old_contract_hash": "7dc7b85464d280f203baa07d51b9b56ae6d5881976473c0233a9d4b5fcac37b7",
+  "new_contract_hash": "0618c28d77eed5f87f50adc9e49e75607a524a95a48b9a40e789a0d53d5dc728",
+  "approval": null,
+  "active_adapter": null,
+  "final_replay": null,
+  "reason": "Required explicit customer consent has no authorized legacy source.",
+  "checkpoint": "BLOCKED",
+  "model_id": null,
+  "receipt_version": "1.0",
+  "limitations": [
+    "Synthetic provider",
+    "Flat request schema subset",
+    "Finite test suite",
+    "No production activation"
+  ]
+}

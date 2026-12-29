@@ -1,0 +1,266 @@
+{
+  "run_id": "7010a43bd59e465bb7358611fa88e361",
+  "scenario_id": "standard_repair",
+  "mode": "synthetic_sandbox",
+  "state": "FAILED",
+  "created_at": "2026-12-29T23:09:22.672377+00:00",
+  "updated_at": "2026-12-29T23:09:22.688519+00:00",
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-29T23:09:22.675383+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "baselining",
+      "details": {
+        "from": "CREATED",
+        "to": "BASELINING"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-29T23:09:22.679996+00:00",
+      "actor": "sandbox",
+      "event_type": "baseline_replay",
+      "status": "failed",
+      "details": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "full_name"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "scheduled_at"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "amount_halalas"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "customer_name"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "Demo Customer"
+            },
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "booking_date"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "2027-01-03"
+            },
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "amount_sar"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "100.00"
+            }
+          ]
+        },
+        "duration_ms": 3.81
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-29T23:09:22.680678+00:00",
+      "actor": "contract_diff",
+      "event_type": "contract_drift",
+      "status": "completed",
+      "details": {
+        "removed": [
+          "amount_sar",
+          "booking_date",
+          "customer_name"
+        ],
+        "added": [
+          "amount_halalas",
+          "full_name",
+          "scheduled_at"
+        ],
+        "changed": [],
+        "required_added": [
+          "amount_halalas",
+          "full_name",
+          "scheduled_at"
+        ]
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-29T23:09:22.680967+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "analyzing",
+      "details": {
+        "from": "BASELINING",
+        "to": "ANALYZING"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-29T23:09:22.688497+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "failed",
+      "details": {
+        "from": "ANALYZING",
+        "to": "FAILED",
+        "reason": "Configure LLM_API_KEY and LLM_MODEL in the server environment for live repair."
+      },
+      "duration_ms": null
+    }
+  ],
+  "candidates": [],
+  "analysis": null,
+  "baseline": {
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "full_name"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "scheduled_at"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "amount_halalas"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "customer_name"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "Demo Customer"
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "booking_date"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "2027-01-03"
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "amount_sar"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "100.00"
+        }
+      ]
+    },
+    "duration_ms": 3.81
+  },
+  "diff": {
+    "removed": [
+      "amount_sar",
+      "booking_date",
+      "customer_name"
+    ],
+    "added": [
+      "amount_halalas",
+      "full_name",
+      "scheduled_at"
+    ],
+    "changed": [],
+    "required_added": [
+      "amount_halalas",
+      "full_name",
+      "scheduled_at"
+    ]
+  },
+  "model_call_count": 0,
+  "attempt_count": 0,
+  "old_contract_hash": "7dc7b85464d280f203baa07d51b9b56ae6d5881976473c0233a9d4b5fcac37b7",
+  "new_contract_hash": "3669f91f157d9e4db17f398716b90891783474f0a223a25749a267781ab362ce",
+  "approval": null,
+  "active_adapter": null,
+  "final_replay": null,
+  "reason": "Configure LLM_API_KEY and LLM_MODEL in the server environment for live repair.",
+  "checkpoint": "FAILED",
+  "model_id": null,
+  "receipt_version": "1.0",
+  "limitations": [
+    "Synthetic provider",
+    "Flat request schema subset",
+    "Finite test suite",
+    "No production activation"
+  ]
+}

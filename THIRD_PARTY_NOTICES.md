@@ -1,0 +1,2 @@
+# Third-party dependencies
+FastAPI, Pydantic, Uvicorn, HTTPX, python-dotenv, jsonschema, optional PostgreSQL driver psycopg and their transitive dependencies are external components. See each installed dependency's license metadata and project documentation. No third-party product UI, trademark visual assets, or external datasets are embedded. The CSS and small logo are original project source. A configured LLM API is a separate third-party service subject to its own terms.

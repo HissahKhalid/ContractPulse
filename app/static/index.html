@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820"><title>ContractPulse — Evidence before approval</title>
+<link rel="icon" href="/static/logo.svg"><link rel="stylesheet" href="/static/styles.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="/" aria-label="ContractPulse workspace"><img src="/static/logo.svg" alt=""><span>contract<span class="brand-accent">pulse.</span></span></a>
+<div class="workspace-name"><span class="workspace-icon">CP</span><div><strong>Integration lab</strong><small>Synthetic provider</small></div></div>
+<nav aria-label="Workspace"><button class="nav active" data-view="workspace"><span>◉</span> Workspace</button><button class="nav" data-view="history"><span>◷</span> Run history</button><button class="nav" data-view="architecture"><span>◇</span> Architecture</button></nav>
+<div class="sidebar-bottom"><div class="connection" id="connection"><i></i> Connecting…</div><a href="/docs" target="_blank" rel="noopener">API reference ↗</a><small>ContractPulse / sandbox</small></div>
+</aside>
+<main>
+<header class="topbar"><div class="breadcrumb">Integration lab <span>/</span> <span id="crumb">Workspace</span></div><div class="top-right"><span class="tag"><i></i> Sandbox only</span><button id="receiptTop" class="ghost" disabled>↓ Receipt</button></div></header>
+<section id="workspaceView" class="page">
+<div class="intro"><div><div class="eyebrow">VERIFICATION-FIRST INTEGRATION REPAIR</div><h1>Evidence before approval<span>.</span></h1><p>Repair changing API contracts without changing what your agents mean.</p></div><button class="primary" id="runBtn">▶ Run repair</button></div>
+<div class="notice" id="modelNotice" hidden></div>
+<div class="scenario-row" id="scenarios" aria-label="Select a scenario"></div>
+<div class="workspace">
+<section class="main-column">
+<div class="panel contract-panel">
+<div class="panel-header"><div><h2>Contract migration</h2><small>booking.quote · synthetic request schemas</small></div><button class="ghost" id="rawBtn">View JSON</button></div>
+<div class="contract-compare" id="contractCompare"></div>
+<div class="contract-footer" id="contractFooter"></div>
+</div>
+<div class="panel bridge-panel">
+<div class="panel-header"><div><h2>Evidence bridge</h2><small>Recorded execution stages</small></div><span id="runState" class="status neutral">Ready</span></div>
+<div id="bridge" class="bridge"></div>
+<div id="outcome" class="outcome"><div class="empty-icon">⌁</div><div><strong>Ready for inspection</strong><p>Choose a scenario and run a real sandbox request.</p></div></div>
+</div>
+<div class="panel">
+<div class="panel-header"><div><h2>Execution trace</h2><small id="eventCount">No execution events</small></div><select id="eventFilter" aria-label="Filter events"><option value="all">All events</option><option value="model">Model</option><option value="failure">Failures</option></select></div>
+<div id="timeline" class="timeline"><div class="empty">Events appear when the server executes a run.</div></div>
+</div>
+</section>
+<aside class="inspector">
+<div class="panel gate">
+<div class="panel-header"><div><h2>Verification gate</h2><small>Independent assertions</small></div><span class="gate-symbol">◇</span></div>
+<div id="checks" class="check-list"><div class="empty">No candidate evaluated.</div></div>
+<div class="gate-actions"><button class="primary" id="approveBtn" disabled>Approve adapter</button><button class="ghost" id="rejectBtn" disabled>Reject candidate</button><button class="ghost" id="resumeBtn" hidden>Resume interrupted run</button><p id="gateHelp">Approval requires a verified candidate.</p></div>
+</div>
+<div class="panel"><div class="panel-header"><h2>Candidate history</h2><span id="candidateCount" class="count">0</span></div><div id="candidates" class="candidates"><div class="empty">No candidates yet.</div></div></div>
+<div class="panel budget"><div class="panel-header"><h2>Execution budget</h2></div><div class="budget-row"><span>Candidate attempts</span><strong id="attempts">—</strong></div><div class="budget-row"><span>Model requests</span><strong id="modelCalls">—</strong></div><div class="budget-row"><span>Mode</span><strong>Sandbox</strong></div></div>
+</aside>
+</div>
+</section>
+<section id="historyView" class="page" hidden><div class="intro"><div><h1>Run history<span>.</span></h1><p>Execution records scoped to this browser session.</p></div></div><div class="panel" id="history"></div></section>
+<section id="architectureView" class="page" hidden><div class="intro"><div><h1>Verification by design<span>.</span></h1><p>Two model-powered roles, one independent deterministic gate.</p></div></div><div class="panel architecture"><div class="arch-row"><div><strong>Legacy contract</strong><small>Known request shape</small></div><span>→</span><div><strong>Contract analyst</strong><small>Live model diagnosis</small></div><span>→</span><div><strong>Repair agent</strong><small>Structured adapter</small></div></div><div class="arch-row"><div><strong>Restricted interpreter</strong><small>Allowlisted operations</small></div><span>→</span><div><strong>Synthetic API</strong><small>Actual in-process HTTP replay</small></div><span>→</span><div><strong>Independent verifier</strong><small>Schema + exact invariants</small></div></div><div class="arch-note"><strong>Approval boundary</strong><p>Only an exact verified candidate can be activated in the sandbox. Failed checks return to the repair agent. Missing consent blocks migration. Finite test cases do not prove universal correctness.</p></div></div></section>
+<footer>ContractPulse · Verification limited to the supported synthetic contracts and executed tests.</footer>
+</main></div>
+<dialog id="detailDialog"><div class="dialog-head"><h2 id="detailTitle">Details</h2><button id="closeDialog" class="ghost" aria-label="Close details">✕</button></div><pre id="detailContent"></pre><div class="dialog-footer"><button id="copyDetails" class="ghost">Copy JSON</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+</body></html>

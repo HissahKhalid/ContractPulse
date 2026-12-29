@@ -1,0 +1,661 @@
+{
+  "run_id": "f6f656c4b98142be8ee53a1067dc0fe3",
+  "scenario_id": "semantic_recovery",
+  "mode": "synthetic_sandbox",
+  "state": "FAILED",
+  "created_at": "2026-12-29T23:09:22.717111+00:00",
+  "updated_at": "2026-12-29T23:09:22.727325+00:00",
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-29T23:09:22.718136+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "baselining",
+      "details": {
+        "from": "CREATED",
+        "to": "BASELINING"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-29T23:09:22.720004+00:00",
+      "actor": "sandbox",
+      "event_type": "baseline_replay",
+      "status": "failed",
+      "details": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "full_name"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "scheduled_at"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "amount_halalas"
+              ],
+              "msg": "Field required",
+              "input": {
+                "customer_name": "Demo Customer",
+                "booking_date": "2027-01-03",
+                "amount_sar": "100.00"
+              }
+            },
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "customer_name"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "Demo Customer"
+            },
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "booking_date"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "2027-01-03"
+            },
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "amount_sar"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "100.00"
+            }
+          ]
+        },
+        "duration_ms": 1.52
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-29T23:09:22.720495+00:00",
+      "actor": "contract_diff",
+      "event_type": "contract_drift",
+      "status": "completed",
+      "details": {
+        "removed": [
+          "amount_sar",
+          "booking_date",
+          "customer_name"
+        ],
+        "added": [
+          "amount_halalas",
+          "full_name",
+          "scheduled_at"
+        ],
+        "changed": [],
+        "required_added": [
+          "amount_halalas",
+          "full_name",
+          "scheduled_at"
+        ]
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-29T23:09:22.720996+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "analyzing",
+      "details": {
+        "from": "BASELINING",
+        "to": "ANALYZING"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-29T23:09:22.721367+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "validating",
+      "details": {
+        "from": "ANALYZING",
+        "to": "VALIDATING"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-29T23:09:22.721564+00:00",
+      "actor": "adapter_interpreter",
+      "event_type": "candidate_created",
+      "status": "completed",
+      "details": {
+        "candidate_id": "candidate_01",
+        "origin": "seeded_fault_fixture",
+        "plan_hash": "e8e686083b58e5109abc477fac6edf81f9ab2f3fe9d7821f760bc036e68288eb"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-29T23:09:22.721948+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "testing",
+      "details": {
+        "from": "VALIDATING",
+        "to": "TESTING"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-12-29T23:09:22.725929+00:00",
+      "actor": "verification_engine",
+      "event_type": "tests_executed",
+      "status": "completed",
+      "details": {
+        "candidate_id": "candidate_01",
+        "checks": 16
+      },
+      "duration_ms": 3.79
+    },
+    {
+      "sequence": 9,
+      "timestamp": "2026-12-29T23:09:22.726498+00:00",
+      "actor": "verification_engine",
+      "event_type": "candidate_rejected",
+      "status": "repair_required",
+      "details": {
+        "candidate_id": "candidate_01",
+        "checks": [
+          {
+            "test_case_id": "plan",
+            "check_type": "policy",
+            "expected": [],
+            "actual": [],
+            "passed": true
+          },
+          {
+            "test_case_id": "primary",
+            "check_type": "schema",
+            "expected": [],
+            "actual": [],
+            "passed": true
+          },
+          {
+            "test_case_id": "primary",
+            "check_type": "http",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+          },
+          {
+            "test_case_id": "primary",
+            "check_type": "monetary_invariant",
+            "expected": 10000,
+            "actual": 100,
+            "passed": false
+          },
+          {
+            "test_case_id": "primary",
+            "check_type": "currency",
+            "expected": "SAR",
+            "actual": "SAR",
+            "passed": true
+          },
+          {
+            "test_case_id": "primary",
+            "check_type": "identity",
+            "expected": "Demo Customer",
+            "actual": "Demo Customer",
+            "passed": true
+          },
+          {
+            "test_case_id": "primary",
+            "check_type": "date",
+            "expected": "2027-01-03",
+            "actual": "2027-01-03",
+            "passed": true
+          },
+          {
+            "test_case_id": "decimal",
+            "check_type": "transform",
+            "expected": "valid transformation",
+            "actual": "Non-integral or out-of-range conversion",
+            "passed": false
+          },
+          {
+            "test_case_id": "zero",
+            "check_type": "schema",
+            "expected": [],
+            "actual": [],
+            "passed": true
+          },
+          {
+            "test_case_id": "zero",
+            "check_type": "http",
+            "expected": 200,
+            "actual": 200,
+            "passed": true
+          },
+          {
+            "test_case_id": "zero",
+            "check_type": "monetary_invariant",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "test_case_id": "zero",
+            "check_type": "currency",
+            "expected": "SAR",
+            "actual": "SAR",
+            "passed": true
+          },
+          {
+            "test_case_id": "zero",
+            "check_type": "identity",
+            "expected": "Sample B",
+            "actual": "Sample B",
+            "passed": true
+          },
+          {
+            "test_case_id": "zero",
+            "check_type": "date",
+            "expected": "2027-03-01",
+            "actual": "2027-03-01",
+            "passed": true
+          },
+          {
+            "test_case_id": "minor",
+            "check_type": "transform",
+            "expected": "valid transformation",
+            "actual": "Non-integral or out-of-range conversion",
+            "passed": false
+          },
+          {
+            "test_case_id": "large",
+            "check_type": "transform",
+            "expected": "valid transformation",
+            "actual": "Non-integral or out-of-range conversion",
+            "passed": false
+          }
+        ]
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 10,
+      "timestamp": "2026-12-29T23:09:22.727042+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "replanning",
+      "details": {
+        "from": "TESTING",
+        "to": "REPLANNING"
+      },
+      "duration_ms": null
+    },
+    {
+      "sequence": 11,
+      "timestamp": "2026-12-29T23:09:22.727320+00:00",
+      "actor": "orchestrator",
+      "event_type": "state_changed",
+      "status": "failed",
+      "details": {
+        "from": "REPLANNING",
+        "to": "FAILED",
+        "reason": "Configure LLM_API_KEY and LLM_MODEL in the server environment for live repair."
+      },
+      "duration_ms": null
+    }
+  ],
+  "candidates": [
+    {
+      "id": "candidate_01",
+      "origin": "seeded_fault_fixture",
+      "plan": {
+        "status": "CANDIDATE",
+        "mappings": [
+          {
+            "source": "customer_name",
+            "target": "full_name",
+            "operation": "COPY",
+            "evidence_ids": [
+              "E001"
+            ]
+          },
+          {
+            "source": "booking_date",
+            "target": "scheduled_at",
+            "operation": "COPY",
+            "evidence_ids": [
+              "E002"
+            ]
+          },
+          {
+            "source": "amount_sar",
+            "target": "amount_halalas",
+            "operation": "TO_INTEGER",
+            "evidence_ids": [
+              "E003"
+            ]
+          }
+        ],
+        "summary": "Deliberately flawed fixture: integer coercion drops unit conversion."
+      },
+      "plan_hash": "e8e686083b58e5109abc477fac6edf81f9ab2f3fe9d7821f760bc036e68288eb",
+      "status": "REPAIR_REQUIRED",
+      "checks": [
+        {
+          "test_case_id": "plan",
+          "check_type": "policy",
+          "expected": [],
+          "actual": [],
+          "passed": true
+        },
+        {
+          "test_case_id": "primary",
+          "check_type": "schema",
+          "expected": [],
+          "actual": [],
+          "passed": true
+        },
+        {
+          "test_case_id": "primary",
+          "check_type": "http",
+          "expected": 200,
+          "actual": 200,
+          "passed": true
+        },
+        {
+          "test_case_id": "primary",
+          "check_type": "monetary_invariant",
+          "expected": 10000,
+          "actual": 100,
+          "passed": false
+        },
+        {
+          "test_case_id": "primary",
+          "check_type": "currency",
+          "expected": "SAR",
+          "actual": "SAR",
+          "passed": true
+        },
+        {
+          "test_case_id": "primary",
+          "check_type": "identity",
+          "expected": "Demo Customer",
+          "actual": "Demo Customer",
+          "passed": true
+        },
+        {
+          "test_case_id": "primary",
+          "check_type": "date",
+          "expected": "2027-01-03",
+          "actual": "2027-01-03",
+          "passed": true
+        },
+        {
+          "test_case_id": "decimal",
+          "check_type": "transform",
+          "expected": "valid transformation",
+          "actual": "Non-integral or out-of-range conversion",
+          "passed": false
+        },
+        {
+          "test_case_id": "zero",
+          "check_type": "schema",
+          "expected": [],
+          "actual": [],
+          "passed": true
+        },
+        {
+          "test_case_id": "zero",
+          "check_type": "http",
+          "expected": 200,
+          "actual": 200,
+          "passed": true
+        },
+        {
+          "test_case_id": "zero",
+          "check_type": "monetary_invariant",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "test_case_id": "zero",
+          "check_type": "currency",
+          "expected": "SAR",
+          "actual": "SAR",
+          "passed": true
+        },
+        {
+          "test_case_id": "zero",
+          "check_type": "identity",
+          "expected": "Sample B",
+          "actual": "Sample B",
+          "passed": true
+        },
+        {
+          "test_case_id": "zero",
+          "check_type": "date",
+          "expected": "2027-03-01",
+          "actual": "2027-03-01",
+          "passed": true
+        },
+        {
+          "test_case_id": "minor",
+          "check_type": "transform",
+          "expected": "valid transformation",
+          "actual": "Non-integral or out-of-range conversion",
+          "passed": false
+        },
+        {
+          "test_case_id": "large",
+          "check_type": "transform",
+          "expected": "valid transformation",
+          "actual": "Non-integral or out-of-range conversion",
+          "passed": false
+        }
+      ],
+      "replays": [
+        {
+          "case": "primary",
+          "request": {
+            "full_name": "Demo Customer",
+            "scheduled_at": "2027-01-03",
+            "amount_halalas": 100
+          },
+          "baseline": {
+            "status": 200,
+            "body": {
+              "customer": "Demo Customer",
+              "quote_minor": 10000,
+              "currency": "SAR",
+              "scheduled_at": "2027-01-03"
+            },
+            "duration_ms": 0.96
+          },
+          "result": {
+            "status": 200,
+            "body": {
+              "customer": "Demo Customer",
+              "quote_minor": 100,
+              "currency": "SAR",
+              "scheduled_at": "2027-01-03"
+            },
+            "duration_ms": 0.72
+          }
+        },
+        {
+          "case": "zero",
+          "request": {
+            "full_name": "Sample B",
+            "scheduled_at": "2027-03-01",
+            "amount_halalas": 0
+          },
+          "baseline": {
+            "status": 200,
+            "body": {
+              "customer": "Sample B",
+              "quote_minor": 0,
+              "currency": "SAR",
+              "scheduled_at": "2027-03-01"
+            },
+            "duration_ms": 0.76
+          },
+          "result": {
+            "status": 200,
+            "body": {
+              "customer": "Sample B",
+              "quote_minor": 0,
+              "currency": "SAR",
+              "scheduled_at": "2027-03-01"
+            },
+            "duration_ms": 0.48
+          }
+        }
+      ]
+    }
+  ],
+  "analysis": null,
+  "baseline": {
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "full_name"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "scheduled_at"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "amount_halalas"
+          ],
+          "msg": "Field required",
+          "input": {
+            "customer_name": "Demo Customer",
+            "booking_date": "2027-01-03",
+            "amount_sar": "100.00"
+          }
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "customer_name"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "Demo Customer"
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "booking_date"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "2027-01-03"
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "amount_sar"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "100.00"
+        }
+      ]
+    },
+    "duration_ms": 1.52
+  },
+  "diff": {
+    "removed": [
+      "amount_sar",
+      "booking_date",
+      "customer_name"
+    ],
+    "added": [
+      "amount_halalas",
+      "full_name",
+      "scheduled_at"
+    ],
+    "changed": [],
+    "required_added": [
+      "amount_halalas",
+      "full_name",
+      "scheduled_at"
+    ]
+  },
+  "model_call_count": 0,
+  "attempt_count": 1,
+  "old_contract_hash": "7dc7b85464d280f203baa07d51b9b56ae6d5881976473c0233a9d4b5fcac37b7",
+  "new_contract_hash": "3669f91f157d9e4db17f398716b90891783474f0a223a25749a267781ab362ce",
+  "approval": null,
+  "active_adapter": null,
+  "final_replay": null,
+  "reason": "Configure LLM_API_KEY and LLM_MODEL in the server environment for live repair.",
+  "checkpoint": "FAILED",
+  "model_id": null,
+  "receipt_version": "1.0",
+  "limitations": [
+    "Synthetic provider",
+    "Flat request schema subset",
+    "Finite test suite",
+    "No production activation"
+  ]
+}
