@@ -66,6 +66,13 @@ class EngineTests(unittest.IsolatedAsyncioTestCase):
     async def test_no_arbitrary_operation(self):
         x=good_plan().model_dump(); x["mappings"][2]["operation"]="EXEC"
         with self.assertRaises(ValueError): AdapterPlan.model_validate(x)
+    async def test_analyst_conflicting_decision_rejected(self):
+        # Regression from live provider: a documented conversion is not missing data.
+        with self.assertRaises(ValueError):
+            AnalysisResult.model_validate({"status":"REPAIRABLE","affected_fields":[],"missing_requirements":["Convert SAR to halalas"],"summary":"Documented conversion"})
+    async def test_analyst_true_missing_input_allowed(self):
+        x=AnalysisResult.model_validate({"status":"NEEDS_INPUT","affected_fields":[],"missing_requirements":["Authorized consent"],"summary":"Missing source"})
+        self.assertEqual(x.status,"NEEDS_INPUT")
     async def test_diff(self):
         s=scenario("standard_repair")
         self.assertIn("amount_halalas",contract_diff(s["old_schema"],s["new_schema"])["added"])

@@ -1,5 +1,5 @@
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
@@ -11,8 +11,13 @@ class FieldChange(Strict):
 class AnalysisResult(Strict):
     status: Literal["REPAIRABLE","NEEDS_INPUT","UNSUPPORTED"]
     affected_fields: list[FieldChange] = Field(max_length=20)
-    missing_requirements: list[str] = Field(max_length=20)
+    missing_requirements: list[str] = Field(max_length=20,description="Only genuinely unavailable authorized input or evidence; MUST be empty for REPAIRABLE. Pending adapter operations are not missing requirements.")
     summary: str = Field(max_length=500)
+    @model_validator(mode="after")
+    def consistent_decision(self):
+        if self.status=="REPAIRABLE" and self.missing_requirements:
+            raise ValueError("REPAIRABLE requires empty missing_requirements; documented repair steps belong in summary.")
+        return self
 class Mapping(Strict):
     source: str = Field(pattern=r"^[a-zA-Z_][a-zA-Z0-9_]*$",max_length=60)
     target: str = Field(pattern=r"^[a-zA-Z_][a-zA-Z0-9_]*$",max_length=60)
